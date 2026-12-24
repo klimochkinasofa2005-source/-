@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор критического пути (CPM)</title>
+<script type="text/javascript" src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=But01JFCi9OXzB0x0fZsAS-OXB5kBTQdhAWKknNKO-ndpJCXEuYsKiKmLEU-J_b6rq59hNvsa4HhYyO_EtO8zBb5Je4c44TZLBddJ26fdQBKnX8JivijWGzpyCTwJXjVOTcqRk4ub8OrPd6iYOWer21v7A-hmhXGOkd8X9kQMf5kGxTMwUH1kdtkTlWm0_S5IndK0_ZDPq7WeUn96gkDX0SIt_ecA17yMHG57mk2ACcXXMPwlGj6sg3_rmN3hbQ4iR1g-oJOqXL8cD01VmUd0dtVfPB7sPN_e7LJPvJHMtIxGPbGIMsjxsZQXCLXFBqsg0KJ9vffrejRUHHKTvyTPLwIVvkqJ66s_KPliMLKVK5_g1bFiJ9okgapjAj-gFATX1acBv3yUf5dEnXtdO27ZquMzNgxUKHR2FPGBumlnEOnZ1ziXSCSRvVLx0gCamEGtUwevshf01v9Xzm7KO32vSBkfd6qdBloPtoFtD69LfBWdT2fkOFk7MgE5bH9wxe26YRF7_lBsmtNlVhxpFGbZME2sUkbaX49Lr0F666kwMGv8nBmyq9dv3p_U5fkiTQvtkEhjZc_Wr_qn3WOj-YxaautIAUrRNL-EaLIGQseJetxnCjOvC8_wtzB5K7hg5_gmXEm39_8YcLnpMvO47a4Cj-BfXko28aJaYCYVkyvSoPVUlJMA9HwC6xeWYp54Nf6RC0WjjhH9SwGbz6IWdWKVJvPs6rORSoVZXw8f_bWCvAP9Db1PNNanQtmpAxxRfQg1xHHOn_kXI0BjmmHpgltaAPXpYv0hyZAO788HOgZc0TyRfFX0sKK91WJ0E5ENUWqdaOWXEmySYusibswCgGAPgcoUrsFy_Eos2qOy_jbQaeA3gFqqvs5mc8-3grY1olLv6eSNpWSfFl7xIufTkNzWqfjIAg8Vbq5F4jhVn_58B-4uS8Mwu_Es5AOUKonIQyBnG4bVJXg6h9tRVYGLH54CK1uALpYrcBTOMsYw1WB4-U_Xwuuj2UtuLO3cII7WNLjHF9n0MXa9TTixHZOfwKw9pTOg_8XbTCmzvqNONbeeXE-ZK8bVmawPyajEJeih1SzHa0ediWcQO-5OP74DRpUFem_LTUSjrG_CjkbeQ_ruElIkJD9SRMoFYNeJqIk754lmcGe0FU7kjKPV7yaAFxmdZ6EGcV_G8ilc20F8kt7rQsCGKzOr-2hGeN9uRgW7drhuNoqbWv8tNlbfbHE1OAll6ijNVyExgfgImG3hVJxjWnzCio9VpX-TP9Wu79bm7bORwezk0tMiBVlEr0rW3YunCw6jm7ERKLGp0w8BdBktIHkIe3bP3Hzo7ooHOZngo3WPTn5f95AFw-LDXXTFdqTrZQ3VfNnzDLbWRuzI3hXjlJeyYk6Jdy3tOvoclZjAtLa9eH9XZXcBdK3OnTXWD77kkvbrf8Us0ki7G5X04TCnTljwTgl7A5VwlB73OkeZCGFyPpyoogB1-hQIulZUw807TpmjuEyXVGAztCViikNxp6Wz8b6-Uj333pkbeiYSefAXZYYaX-aYfw1Ynvd4_E5KLhGxblA9JkUo7cNNtHK_2k_ebAi_pgXHkaDn5vYmh6Lu1ewfVDSayutDPv5qhhD7JESG52TnF4oX1dRSXCqZczhq1vlItegsGfc-nTdwIbzzkIybTqi9MUANi1YwK0Hhd6wFlmxk2E30Bg4hQsrgGRy-Ni2GCLJUNj_DwfJPIId9kyYqUnP--Ojftcfjucok2KtGrNUZnTcKBa1Y08Rm1nYOaKYvIb441-aO4gZTnuwc1Q4UwvnyWKg-Zd_3QiWtw" nonce="5d88977cc9cb85e4aa0d22f8a820bd26" charset="UTF-8"></script><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    padding: 24px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; color: #16213e; }
+  .subtitle { color: #666; margin-bottom: 24px; font-size: 14px; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card h2 { font-size: 18px; margin-bottom: 16px; color: #16213e; border-left: 4px solid #0f3460; padding-left: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e8e8e8; font-size: 14px; }
+  th { background: #f8f9fa; font-weight: 600; color: #333; }
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+  input:focus { outline: none; border-color: #0f3460; box-shadow: 0 0 0 2px rgba(15,52,96,0.1); }
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 8px;
+  }
+  .btn-primary { background: #0f3460; color: #fff; }
+  .btn-primary:hover { background: #1a4a7a; }
+  .btn-secondary { background: #e8e8e8; color: #333; }
+  .btn-secondary:hover { background: #d0d0d0; }
+  .btn-danger { background: #e74c3c; color: #fff; }
+  .btn-danger:hover { background: #c0392b; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .critical-row { background: #fff5f5 !important; }
+  .critical-badge {
+    display: inline-block;
+    background: #e74c3c;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .noncritical-badge {
+    display: inline-block;
+    background: #27ae60;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .path-display {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    word-break: break-all;
+    line-height: 1.8;
+  }
+  .path-display .arrow { color: #e74c3c; font-weight: bold; margin: 0 4px; }
+  .path-display .node { background: #fff; padding: 2px 8px; border-radius: 4px; border: 1px solid #ddd; }
+  .path-display .node.critical { border-color: #e74c3c; background: #fff5f5; font-weight: 600; }
+  .step-box {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .step-box h3 { font-size: 15px; margin-bottom: 8px; color: #0f3460; }
+  .step-box code {
+    background: #e8e8e8;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+  }
+  .error-msg {
+    background: #fff5f5;
+    color: #e74c3c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  .hint { color: #888; font-size: 13px; margin-top: 8px; }
+  .flex-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .flex-row > * { flex: 1; min-width: 200px; }
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .card { padding: 16px; }
+    th, td { padding: 8px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Калькулятор критического пути (CPM)</h1>
+  <p class="subtitle">Введите список работ и их предшественников — программа рассчитает ранний старт, поздний старт, резервы и критический путь</p>
+
+  <div class="card">
+    <h2>1. Ввод данных о работах</h2>
+    <table id="inputTable">
+      <thead>
+        <tr>
+          <th style="width:20%">Название работы</th>
+          <th style="width:15%">Длительность</th>
+          <th style="width:45%">Предшественники (через запятую, если нет — оставьте пустым)</th>
+          <th style="width:20%">Действие</th>
+        </tr>
+      </thead>
+      <tbody id="inputBody">
+        <tr>
+          <td><input type="text" class="work-name" value="A" placeholder="например, A"></td>
+          <td><input type="number" class="work-duration" value="3" min="0" step="1"></td>
+          <td><input type="text" class="work-preds" value="" placeholder="например, A,B"></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+        </tr>
+        <tr>
+          <td><input type="text" class="work-name" value="B" placeholder="например, B"></td>
+          <td><input type="number" class="work-duration" value="4" min="0" step="1"></td>
+          <td><input type="text" class="work-preds" value="A" placeholder="например, A"></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+        </tr>
+        <tr>
+          <td><input type="text" class="work-name" value="C" placeholder="например, C"></td>
+          <td><input type="number" class="work-duration" value="2" min="0" step="1"></td>
+          <td><input type="text" class="work-preds" value="A" placeholder="например, A"></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+        </tr>
+        <tr>
+          <td><input type="text" class="work-name" value="D" placeholder="например, D"></td>
+          <td><input type="number" class="work-duration" value="5" min="0" step="1"></td>
+          <td><input type="text" class="work-preds" value="B,C" placeholder="например, B,C"></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="addRow()">+ Добавить строку</button>
+      <button class="btn btn-primary" onclick="calculate()">Рассчитать критический путь</button>
+      <button class="btn btn-secondary" onclick="loadExample()">Загрузить пример</button>
+    </div>
+    <div id="errorMsg" class="error-msg"></div>
+    <p class="hint">Подсказка: предшественники указываются по названию работы, несколько — через запятую. Названия работ не должны повторяться.</p>
+  </div>
+
+  <div id="resultArea" style="display:none;">
+    <div class="card">
+      <h2>2. Сводка результатов</h2>
+      <div class="flex-row" style="margin-bottom:16px;">
+        <div style="background:#f8f9fa;padding:16px;border-radius:8px;">
+          <div style="font-size:13px;color:#666;">Общая длительность проекта (длина критического пути)</div>
+          <div id="projectDuration" style="font-size:32px;font-weight:700;color:#0f3460;"></div>
+        </div>
+        <div style="background:#f8f9fa;padding:16px;border-radius:8px;">
+          <div style="font-size:13px;color:#666;">Количество критических работ</div>
+          <div id="criticalCount" style="font-size:32px;font-weight:700;color:#e74c3c;"></div>
+        </div>
+        <div style="background:#f8f9fa;padding:16px;border-radius:8px;">
+          <div style="font-size:13px;color:#666;">Количество некритических работ</div>
+          <div id="nonCriticalCount" style="font-size:32px;font-weight:700;color:#27ae60;"></div>
+        </div>
+      </div>
+      <h3 style="font-size:15px;margin-bottom:8px;">Критический путь</h3>
+      <div id="criticalPathDisplay" class="path-display"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Таблица параметров</h2>
+      <div style="overflow-x:auto;">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>Работа</th>
+              <th>Длительность</th>
+              <th>Предшественники</th>
+              <th>Ранний старт ES</th>
+              <th>Раннее окончание EF</th>
+              <th>Поздний старт LS</th>
+              <th>Позднее окончание LF</th>
+              <th>Общий резерв TF</th>
+              <th>Критическая?</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Пошаговый расчёт</h2>
+      <div id="stepsContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== Управление строками ввода ==========
+function addRow() {
+  const tbody = document.getElementById('inputBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="work-name" placeholder="например, E"></td>
+    <td><input type="number" class="work-duration" value="1" min="0" step="1"></td>
+    <td><input type="text" class="work-preds" placeholder="например, A,B"></td>
+    <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function removeRow(btn) {
+  const tr = btn.closest('tr');
+  const tbody = document.getElementById('inputBody');
+  if (tbody.children.length > 1) {
+    tr.remove();
+  } else {
+    alert('Должна остаться хотя бы одна строка');
+  }
+}
+
+function loadExample() {
+  const tbody = document.getElementById('inputBody');
+  tbody.innerHTML = `
+    <tr>
+      <td><input type="text" class="work-name" value="A"></td>
+      <td><input type="number" class="work-duration" value="3" min="0"></td>
+      <td><input type="text" class="work-preds" value=""></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+    </tr>
+    <tr>
+      <td><input type="text" class="work-name" value="B"></td>
+      <td><input type="number" class="work-duration" value="4" min="0"></td>
+      <td><input type="text" class="work-preds" value="A"></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+    </tr>
+    <tr>
+      <td><input type="text" class="work-name" value="C"></td>
+      <td><input type="number" class="work-duration" value="2" min="0"></td>
+      <td><input type="text" class="work-preds" value="A"></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+    </tr>
+    <tr>
+      <td><input type="text" class="work-name" value="D"></td>
+      <td><input type="number" class="work-duration" value="5" min="0"></td>
+      <td><input type="text" class="work-preds" value="B,C"></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+    </tr>
+    <tr>
+      <td><input type="text" class="work-name" value="E"></td>
+      <td><input type="number" class="work-duration" value="2" min="0"></td>
+      <td><input type="text" class="work-preds" value="D"></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeRow(this)">Удалить</button></td>
+    </tr>
+  `;
+}
+
+// ========== Основной расчёт ==========
+function calculate() {
+  const errorDiv = document.getElementById('errorMsg');
+  errorDiv.classList.remove('show');
+
+  // 1. Чтение данных
+  const rows = document.querySelectorAll('#inputBody tr');
+  const works = [];
+  const nameSet = new Set();
+
+  for (const row of rows) {
+    const name = row.querySelector('.work-name').value.trim();
+    const duration = parseFloat(row.querySelector('.work-duration').value);
+    const predsRaw = row.querySelector('.work-preds').value.trim();
+
+    if (!name) {
+      showError('Название работы не может быть пустым');
+      return;
+    }
+    if (nameSet.has(name)) {
+      showError(`Название работы "${name}" повторяется`);
+      return;
+    }
+    nameSet.add(name);
+
+    if (isNaN(duration) || duration < 0) {
+      showError(`Длительность работы "${name}" должна быть неотрицательным числом`);
+      return;
+    }
+
+    const preds = predsRaw ? predsRaw.split(',').map(s => s.trim()).filter(s => s) : [];
+    works.push({ name, duration, preds });
+  }
+
+  // 2. Проверка существования предшественников
+  for (const w of works) {
+    for (const p of w.preds) {
+      if (!nameSet.has(p)) {
+        showError(`Предшественник "${p}" работы "${w.name}" не существует`);
+        return;
+      }
+      if (p === w.name) {
+        showError(`Работа "${w.name}" не может зависеть от самой себя`);
+        return;
+      }
+    }
+  }
+
+  // 3. Топологическая сортировка (проверка циклических зависимостей)
+  const workMap = new Map();
+  works.forEach(w => workMap.set(w.name, w));
+
+  const inDegree = new Map();
+  const adj = new Map();
+  works.forEach(w => {
+    inDegree.set(w.name, 0);
+    adj.set(w.name, []);
+  });
+
+  for (const w of works) {
+    for (const p of w.preds) {
+      adj.get(p).push(w.name);
+      inDegree.set(w.name, inDegree.get(w.name) + 1);
+    }
+  }
+
+  const queue = [];
+  for (const [name, deg] of inDegree) {
+    if (deg === 0) queue.push(name);
+  }
+
+  const topoOrder = [];
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    topoOrder.push(cur);
+    for (const next of adj.get(cur)) {
+      inDegree.set(next, inDegree.get(next) - 1);
+      if (inDegree.get(next) === 0) queue.push(next);
+    }
+  }
+
+  if (topoOrder.length !== works.length) {
+    showError('Обнаружена циклическая зависимость. Проверьте предшественников.');
+    return;
+  }
+
+  // 4. Прямой проход: ES, EF
+  const ES = new Map();
+  const EF = new Map();
+
+  for (const name of topoOrder) {
+    const w = workMap.get(name);
+    let maxEF = 0;
+    for (const p of w.preds) {
+      if (EF.get(p) > maxEF) maxEF = EF.get(p);
+    }
+    ES.set(name, maxEF);
+    EF.set(name, maxEF + w.duration);
+  }
+
+  // Общая длительность проекта
+  let projectDuration = 0;
+  for (const w of works) {
+    if (EF.get(w.name) > projectDuration) projectDuration = EF.get(w.name);
+  }
+
+  // 5. Обратный проход: LF, LS
+  const LF = new Map();
+  const LS = new Map();
+
+  for (const w of works) {
+    LF.set(w.name, projectDuration);
+  }
+
+  const reverseOrder = [...topoOrder].reverse();
+  for (const name of reverseOrder) {
+    const w = workMap.get(name);
+    let minLS = Infinity;
+    for (const other of works) {
+      if (other.preds.includes(name)) {
+        if (LS.get(other.name) < minLS) minLS = LS.get(other.name);
+      }
+    }
+    if (minLS !== Infinity) {
+      LF.set(name, minLS);
+    }
+    LS.set(name, LF.get(name) - w.duration);
+  }
+
+  // 6. Общий резерв и критические работы
+  const TF = new Map();
+  const isCritical = new Map();
+
+  for (const w of works) {
+    const tf = LS.get(w.name) - ES.get(w.name);
+    TF.set(w.name, tf);
+    isCritical.set(w.name, Math.abs(tf) < 1e-9);
+  }
+
+  // 7. Построение критического пути
+  const criticalWorks = works.filter(w => isCritical.get(w.name));
+  const criticalSet = new Set(criticalWorks.map(w => w.name));
+
+  const criticalPath = [];
+  let startNode = null;
+  for (const w of criticalWorks) {
+    const hasCriticalPred = w.preds.some(p => criticalSet.has(p));
+    if (!hasCriticalPred) {
+      startNode = w.name;
+      break;
+    }
+  }
+
+  if (startNode) {
+    let current = startNode;
+    criticalPath.push(current);
+    while (true) {
+      let nextNode = null;
+      for (const w of works) {
+        if (isCritical.get(w.name) && w.preds.includes(current)) {
+          nextNode = w.name;
+          break;
+        }
+      }
+      if (!nextNode) break;
+      criticalPath.push(nextNode);
+      current = nextNode;
+    }
+  }
+
+  // 8. Отрисовка результатов
+  renderResults(works, ES, EF, LS, LF, TF, isCritical, projectDuration, criticalPath, topoOrder);
+}
+
+function showError(msg) {
+  const errorDiv = document.getElementById('errorMsg');
+  errorDiv.textContent = msg;
+  errorDiv.classList.add('show');
+  document.getElementById('resultArea').style.display = 'none';
+}
+
+// ========== Отрисовка ==========
+function renderResults(works, ES, EF, LS, LF, TF, isCritical, projectDuration, criticalPath, topoOrder) {
+  document.getElementById('resultArea').style.display = 'block';
+
+  document.getElementById('projectDuration').textContent = projectDuration;
+  const critCount = works.filter(w => isCritical.get(w.name)).length;
+  document.getElementById('criticalCount').textContent = critCount;
+  document.getElementById('nonCriticalCount').textContent = works.length - critCount;
+
+  const pathDiv = document.getElementById('criticalPathDisplay');
+  if (criticalPath.length > 0) {
+    pathDiv.innerHTML = criticalPath.map((name, i) => {
+      return `<span class="node critical">${name}</span>` + (i < criticalPath.length - 1 ? '<span class="arrow">→</span>' : '');
+    }).join('');
+  } else {
+    pathDiv.textContent = 'Критический путь не найден (возможно, нет работ)';
+  }
+
+  const resultBody = document.getElementById('resultBody');
+  resultBody.innerHTML = '';
+  for (const w of works) {
+    const tr = document.createElement('tr');
+    const crit = isCritical.get(w.name);
+    if (crit) tr.classList.add('critical-row');
+    tr.innerHTML = `
+      <td><strong>${w.name}</strong></td>
+      <td>${w.duration}</td>
+      <td>${w.preds.join(', ') || '—'}</td>
+      <td>${ES.get(w.name)}</td>
+      <td>${EF.get(w.name)}</td>
+      <td>${LS.get(w.name)}</td>
+      <td>${LF.get(w.name)}</td>
+      <td>${TF.get(w.name)}</td>
+      <td>${crit ? '<span class="critical-badge">Критическая</span>' : '<span class="noncritical-badge">Некритическая</span>'}</td>
+    `;
+    resultBody.appendChild(tr);
+  }
+
+  // Пошаговый расчёт
+  const stepsDiv = document.getElementById('stepsContainer');
+  stepsDiv.innerHTML = '';
+
+  // Шаг 1: прямой проход
+  const step1 = document.createElement('div');
+  step1.className = 'step-box';
+  let step1Html = '<h3>Шаг 1: Прямой проход (ранний старт ES и раннее окончание EF)</h3>';
+  step1Html += '<p style="margin-bottom:8px;">В порядке топологической сортировки для каждой работы: ES = максимум из EF всех предшественников; EF = ES + длительность.</p>';
+  for (const name of topoOrder) {
+    const w = works.find(x => x.name === name);
+    const predEFs = w.preds.map(p => `${p}:EF=${EF.get(p)}`).join(', ');
+    step1Html += `<p><code>${name}</code>: ES = max(${predEFs || '0'}) = ${ES.get(name)}, EF = ${ES.get(name)} + ${w.duration} = ${EF.get(name)}</p>`;
+  }
+  step1Html += `<p style="margin-top:8px;font-weight:600;">Общая длительность проекта = максимум EF = ${projectDuration}</p>`;
+  step1.innerHTML = step1Html;
+  stepsDiv.appendChild(step1);
+
+  // Шаг 2: обратный проход
+  const step2 = document.createElement('div');
+  step2.className = 'step-box';
+  let step2Html = '<h3>Шаг 2: Обратный проход (позднее окончание LF и поздний старт LS)</h3>';
+  step2Html += '<p style="margin-bottom:8px;">В обратном топологическом порядке: LF = минимум из LS всех последующих работ (если последующих нет — общая длительность проекта); LS = LF − длительность.</p>';
+  const reverseOrder = [...topoOrder].reverse();
+  for (const name of reverseOrder) {
+    const w = works.find(x => x.name === name);
+    const succLS = [];
+    for (const other of works) {
+      if (other.preds.includes(name)) {
+        succLS.push(`${other.name}:LS=${LS.get(other.name)}`);
+      }
+    }
+    step2Html += `<p><code>${name}</code>: LF = ${succLS.length ? 'min(' + succLS.join(', ') + ')' : projectDuration} = ${LF.get(name)}, LS = ${LF.get(name)} − ${w.duration} = ${LS.get(name)}</p>`;
+  }
+  step2.innerHTML = step2Html;
+  stepsDiv.appendChild(step2);
+
+  // Шаг 3: общий резерв и критические работы
+  const step3 = document.createElement('div');
+  step3.className = 'step-box';
+  let step3Html = '<h3>Шаг 3: Общий резерв и определение критических работ</h3>';
+  step3Html += '<p style="margin-bottom:8px;">Общий резерв TF = LS − ES. Работы с TF = 0 являются критическими.</p>';
+  for (const w of works) {
+    const tf = TF.get(w.name);
+    const crit = isCritical.get(w.name);
+    step3Html += `<p><code>${w.name}</code>: TF = ${LS.get(w.name)} − ${ES.get(w.name)} = ${tf} → ${crit ? '<strong style="color:#e74c3c;">критическая работа</strong>' : 'некритическая работа'}</p>`;
+  }
+  step3.innerHTML = step3Html;
+  stepsDiv.appendChild(step3);
+
+  // Шаг 4: критический путь
+  const step4 = document.createElement('div');
+  step4.className = 'step-box';
+  let step4Html = '<h3>Шаг 4: Определение критического пути</h3>';
+  step4Html += `<p>Соединяем критические работы от начала до конца: <strong>${criticalPath.join(' → ')}</strong></p>`;
+  step4Html += `<p style="margin-top:8px;">Длина критического пути = ${projectDuration} — это минимально возможное время выполнения проекта.</p>`;
+  step4.innerHTML = step4Html;
+  stepsDiv.appendChild(step4);
+}
+
+window.onload = function() {
+  calculate();
+};
+</script>
+</body>
+</html>
